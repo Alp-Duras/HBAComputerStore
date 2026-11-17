@@ -1,0 +1,27 @@
+{
+  "name": "bha-computer-parts",
+  "private": true,
+  "description": "BHA Computer Parts: PC-parts e-commerce store (course project)",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "db:setup": "npm run db:setup -w backend --",
+    "seed:admin": "npm run seed:admin -w backend",
+    "seed:demo": "npm run seed:demo -w backend --",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "verify:cleanup": "node --test --test-concurrency=1 \"cleanup-verification/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "concurrently": "^10.0.6",
+    "typescript": "~6.0.3"
+  }
+}
