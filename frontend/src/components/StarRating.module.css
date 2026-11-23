@@ -1,0 +1,47 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stars {
+  position: relative;
+  display: inline-flex;
+}
+
+.row {
+  display: inline-flex;
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.star {
+  flex: none;
+  width: var(--icon-inline);
+  height: var(--icon-inline);
+  color: var(--line-300);
+  stroke-width: 1.5;
+}
+
+.md .star {
+  width: var(--icon-button);
+  height: var(--icon-button);
+}
+
+.filled {
+  color: var(--navy-900);
+  fill: var(--navy-900);
+}
+
+.count {
+  color: var(--ink-600);
+  font-size: var(--text-small);
+  font-feature-settings: var(--font-feature-numbers);
+}

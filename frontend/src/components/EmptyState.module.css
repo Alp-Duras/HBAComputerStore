@@ -1,0 +1,34 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-4);
+  background: var(--surface-0);
+  border: var(--border-hair);
+  text-align: center;
+}
+
+.title {
+  color: var(--navy-900);
+  font-size: var(--text-h2);
+  font-stretch: var(--width-condensed);
+  font-weight: var(--weight-semibold);
+  line-height: var(--lh-h2);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.text {
+  max-width: 52ch;
+  color: var(--ink-700);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+}

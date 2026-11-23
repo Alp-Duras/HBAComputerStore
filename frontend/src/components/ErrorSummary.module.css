@@ -1,0 +1,30 @@
+.summary {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-200);
+  border-left: 4px solid var(--danger-700);
+  border-radius: var(--radius-2);
+  background: var(--danger-50);
+}
+
+.summary:focus {
+  outline: none;
+}
+
+.summary:focus-visible {
+  outline: var(--focus-ring);
+}
+
+.title {
+  color: var(--danger-700);
+  font-weight: var(--weight-semibold);
+}
+
+.list {
+  margin-top: var(--space-1);
+  padding-left: var(--space-5);
+  color: var(--ink-900);
+}
+
+.link {
+  color: var(--danger-700);
+}

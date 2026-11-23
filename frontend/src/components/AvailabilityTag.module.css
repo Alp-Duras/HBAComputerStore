@@ -1,0 +1,30 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: var(--lh-small);
+  font-feature-settings: var(--font-feature-numbers);
+}
+
+.inStock {
+  color: var(--success-700);
+}
+
+.marker {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+
+.low {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-1);
+  background: var(--warning-50);
+  color: var(--warning-700);
+}
+
+.out {
+  color: var(--unavailable);
+}

@@ -1,0 +1,84 @@
+.mini {
+  display: grid;
+  /* Two columns where the row is wide enough, one in narrow cards and phones. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-1) var(--space-6);
+}
+
+.miniPair {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.miniLabel {
+  color: var(--ink-700);
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+}
+
+.miniValue {
+  overflow: hidden;
+  color: var(--ink-900);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  font-weight: var(--weight-spec);
+  line-height: var(--lh-spec);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-0);
+  border-top: var(--border-hair);
+}
+
+.row {
+  border-bottom: var(--border-hair);
+}
+
+.label {
+  width: 40%;
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink-700);
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  text-align: left;
+  vertical-align: top;
+}
+
+.value {
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink-900);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  font-weight: var(--weight-spec);
+  line-height: var(--lh-spec);
+}
+
+.numeric {
+  width: 7rem;
+  text-align: right;
+  font-feature-settings: var(--font-feature-numbers);
+}
+
+.unit {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  color: var(--ink-600);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+}
+
+.missing {
+  color: var(--ink-600);
+  font-family: var(--font-sans);
+}
+
+@media (min-width: 768px) {
+  .label {
+    width: 32%;
+  }
+}

@@ -1,0 +1,36 @@
+.nav {
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.item + .item::before {
+  content: '/';
+  color: var(--ink-400);
+}
+
+.link {
+  color: var(--navy-700);
+}
+
+.current {
+  overflow: hidden;
+  max-width: 48ch;
+  color: var(--ink-600);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

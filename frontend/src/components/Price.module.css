@@ -1,0 +1,58 @@
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.amount {
+  color: var(--ink-900);
+  font-weight: var(--weight-bold);
+  font-feature-settings: var(--font-feature-numbers);
+}
+
+.sm .amount {
+  font-size: var(--text-body);
+}
+
+.md .amount {
+  font-size: var(--text-price);
+  line-height: var(--lh-price);
+}
+
+.lg .amount {
+  font-size: var(--text-price-lg);
+  line-height: var(--lh-price-lg);
+}
+
+.basis {
+  color: var(--ink-600);
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+}
+
+.source {
+  max-width: 44ch;
+  color: var(--ink-600);
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+}
+
+.unavailable {
+  color: var(--unavailable);
+  font-weight: var(--weight-semibold);
+}
+
+.md .unavailable {
+  font-size: var(--text-body);
+}
+
+.lg .unavailable {
+  font-size: var(--text-h2);
+}

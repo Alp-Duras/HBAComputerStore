@@ -1,0 +1,22 @@
+/** TanStack Query keys (frontend/AGENTS.md). */
+export const queryKeys = {
+  categories: ['categories'] as const,
+  brands: (category?: string) => ['brands', category ?? 'all'] as const,
+  brand: (id: number) => ['brand', id] as const,
+  products: (search: string) => ['products', search] as const,
+  facets: (slug: string, search: string) => ['facets', slug, search] as const,
+  product: (id: number) => ['product', id] as const,
+  compare: (ids: string) => ['compare', ids] as const,
+  reviews: (productId: number, page: number) => ['reviews', productId, page] as const,
+  adminReviews: (productId: number) => ['admin', 'reviews', productId] as const,
+  bestSellers: (category?: string) => ['best-sellers', category ?? 'all'] as const,
+  suggest: (q: string, category?: string) => ['suggest', q, category ?? 'all'] as const,
+  cart: ['cart'] as const,
+  session: ['session'] as const,
+  account: ['account'] as const,
+  addresses: ['account', 'addresses'] as const,
+  paymentMethods: ['account', 'payment-methods'] as const,
+  orders: (page: number) => ['account', 'orders', page] as const,
+  order: (orderNumber: string) => ['account', 'order', orderNumber] as const,
+  quote: (province: string, method: string) => ['quote', province, method] as const,
+};
