@@ -1,0 +1,182 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  color: var(--navy-900);
+  font-size: var(--text-display);
+  font-stretch: var(--width-condensed);
+  font-weight: var(--weight-title);
+  line-height: var(--lh-display);
+}
+
+.categoryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-600);
+  font-size: var(--text-small);
+}
+
+.legendMark {
+  display: inline-block;
+  border-top: 8px solid var(--amber-500);
+  border-right: 8px solid transparent;
+}
+
+.scroller {
+  max-width: 100%;
+  max-height: 80vh;
+  overflow: auto;
+  border: var(--border-hair);
+  background: var(--surface-0);
+  scroll-padding-left: var(--compare-label);
+  scroll-snap-type: x proximity;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: var(--compare-label);
+  border-bottom: var(--border-strong);
+  background: var(--surface-0);
+}
+
+.productHead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  width: var(--compare-col);
+  padding: var(--space-3);
+  border-bottom: var(--border-strong);
+  border-left: var(--border-hair);
+  background: var(--surface-0);
+  font-weight: var(--weight-regular);
+  text-align: left;
+  vertical-align: top;
+  scroll-snap-align: start;
+}
+
+.headInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.productName {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--navy-900);
+  font-size: var(--text-h3);
+  font-stretch: var(--width-condensed);
+  font-weight: var(--weight-semibold);
+  line-height: var(--lh-h3);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.remove {
+  display: block;
+  min-height: var(--control-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy-700);
+  font-size: var(--text-small);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.remove:focus-visible {
+  outline: var(--focus-ring);
+}
+
+.label {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-hair);
+  background: var(--surface-50);
+  color: var(--ink-700);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.direction {
+  display: block;
+  color: var(--ink-600);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-regular);
+}
+
+.cell {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-hair);
+  border-left: var(--border-hair);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+/* The pin-1 notch marks the best value in a directional row (DESIGN.md §9). */
+.best::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-top: 8px solid var(--amber-500);
+  border-right: 8px solid transparent;
+}
+
+.best .value {
+  font-weight: var(--weight-semibold);
+}
+
+.value {
+  color: var(--ink-900);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  font-weight: var(--weight-spec);
+  line-height: var(--lh-spec);
+}
+
+.missing {
+  color: var(--ink-600);
+  font-size: var(--text-small);
+}
+
+.same {
+  color: var(--ink-600);
+}
