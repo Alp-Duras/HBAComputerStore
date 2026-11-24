@@ -1,0 +1,32 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 40rem;
+  padding: var(--space-4);
+  border: var(--border-hair);
+  background: var(--surface-0);
+}
+
+@media (min-width: 480px) {
+  .page {
+    padding: var(--space-6);
+  }
+}
+
+.title {
+  color: var(--navy-900);
+  font-size: var(--text-display);
+  font-stretch: var(--width-condensed);
+  font-weight: var(--weight-title);
+  line-height: var(--lh-display);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.alt {
+  color: var(--ink-700);
+}
