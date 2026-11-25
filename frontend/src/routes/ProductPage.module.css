@@ -1,0 +1,121 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.imageColumn {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4);
+  border: var(--border-hair);
+  background: var(--surface-0);
+}
+
+.buyBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-hair);
+  background: var(--surface-0);
+}
+
+.title {
+  color: var(--navy-900);
+  font-size: var(--text-display);
+  font-stretch: var(--width-condensed);
+  font-weight: var(--weight-title);
+  line-height: var(--lh-display);
+  overflow-wrap: anywhere;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--ink-700);
+  font-size: var(--text-small);
+}
+
+.metaSep {
+  width: 1px;
+  height: var(--space-3);
+  background: var(--line-300);
+}
+
+.sku {
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+}
+
+.unavailable {
+  color: var(--ink-700);
+}
+
+.summary {
+  padding-top: var(--space-3);
+  border-top: var(--border-hair);
+}
+
+.summaryTitle {
+  margin-bottom: var(--space-1);
+  color: var(--ink-700);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.sectionTitle {
+  color: var(--navy-900);
+  font-size: var(--text-h1);
+  font-stretch: var(--width-condensed);
+  font-weight: var(--weight-title);
+  line-height: var(--lh-h1);
+}
+
+.prose {
+  max-width: var(--prose-max);
+  font-size: var(--text-prose);
+  line-height: var(--lh-prose);
+  white-space: pre-line;
+}
+
+.source {
+  color: var(--ink-700);
+  font-size: var(--text-small);
+}
+
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.external {
+  width: var(--icon-inline);
+  height: var(--icon-inline);
+}
