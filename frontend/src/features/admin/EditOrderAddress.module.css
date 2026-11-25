@@ -1,0 +1,23 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.title {
+  color: var(--navy-900);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+}
+
+.note {
+  color: var(--ink-600);
+  font-size: var(--text-small);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
