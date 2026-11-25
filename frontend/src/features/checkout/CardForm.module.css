@@ -1,0 +1,127 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.testCards {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* Full form width; the toggle button above keeps its own width. */
+.testPanel {
+  align-self: stretch;
+}
+
+.testNote {
+  color: var(--ink-600);
+  font-size: var(--text-small);
+}
+
+.testList {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-2);
+  border-top: var(--border-hair);
+}
+
+/* Narrow screens: brand and Use, then the number, then CVV and the expected result. */
+.testItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'brand  use'
+    'number number'
+    'cvv    result';
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-hair);
+}
+
+.testLabel {
+  grid-area: brand;
+  color: var(--ink-700);
+}
+
+.testNumber {
+  grid-area: number;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  font-feature-settings: var(--font-feature-numbers);
+}
+
+.testCvv {
+  white-space: nowrap;
+  grid-area: cvv;
+  color: var(--ink-600);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  font-feature-settings: var(--font-feature-numbers);
+}
+
+.testResult {
+  white-space: nowrap;
+  grid-area: result;
+  color: var(--success-700);
+  font-size: var(--text-small);
+}
+
+.testDeclined {
+  white-space: nowrap;
+  grid-area: result;
+  color: var(--danger-700);
+  font-size: var(--text-small);
+}
+
+.testUse {
+  grid-area: use;
+}
+
+/* Wider screens: one row per card, columns shared by every row (subgrid) so they line up. */
+@media (min-width: 640px) {
+  .testList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+    column-gap: var(--space-3);
+  }
+
+  .testItem {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas: none;
+    column-gap: normal;
+  }
+
+  .testLabel {
+    grid-area: auto / 1;
+  }
+
+  .testNumber {
+    grid-area: auto / 2;
+  }
+
+  .testCvv {
+    grid-area: auto / 3;
+  }
+
+  .testResult,
+  .testDeclined {
+    grid-area: auto / 4;
+  }
+
+  .testUse {
+    grid-area: auto / 5;
+  }
+}
