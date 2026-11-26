@@ -1,0 +1,15 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 48rem;
+  margin: var(--space-12) auto;
+  padding: 0 var(--gutter);
+}
+
+.title {
+  color: var(--navy-900);
+  font-size: var(--text-h1);
+  font-stretch: var(--width-condensed);
+  font-weight: var(--weight-title);
+}
