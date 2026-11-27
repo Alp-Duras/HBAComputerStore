@@ -1,0 +1,17 @@
+# Keep the build context small and keep local data and secrets out of the image (ADR-037).
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+.env
+**/.env
+**/.env.*
+!**/.env.example
+backend/web-app-database
+backend/uploads
+*.log
+
+# Not needed to build or run the store
+docs
+requirements
+**/*.md

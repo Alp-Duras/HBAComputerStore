@@ -1,0 +1,19 @@
+# Local demo: `docker compose up --build`, then open http://localhost:4000 (ADR-037).
+# The image already holds DEMO-ONLY defaults (see the Dockerfile). To change any setting, create a
+# .env file next to this file (for example ADMIN_PASSWORD=...); every line in it is passed to the
+# container. It stays on your machine and is never copied into the image.
+services:
+  app:
+    build: .
+    image: bha-computer-parts:local
+    ports:
+      - "4000:4000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - appdata:/app/backend/web-app-database
+    restart: unless-stopped
+
+volumes:
+  appdata:
