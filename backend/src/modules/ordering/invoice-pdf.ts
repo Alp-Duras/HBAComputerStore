@@ -45,17 +45,19 @@ interface Column {
 }
 
 const COLUMNS: Column[] = [
-  { label: 'Item', width: 216 },
-  { label: 'SKU', width: 80 },
+  { label: 'Item', width: 186 },
+  { label: 'SKU', width: 76 },
   { label: 'Price', width: 56 },
-  { label: 'Qty', width: 36, align: 'right' },
-  { label: 'Unit (CAD)', width: 64, align: 'right' },
-  { label: 'Total (CAD)', width: 64, align: 'right' },
+  { label: 'Qty', width: 32, align: 'right' },
+  { label: 'Unit (CAD)', width: 76, align: 'right' },
+  { label: 'Total (CAD)', width: 90, align: 'right' },
 ];
+/** Columns from this index on hold numbers and money, which are never shortened. */
+const FIRST_NUMERIC_COLUMN = 3;
 
 /** Built-in Helvetica only encodes Windows-1252; anything else is replaced, not misprinted. */
 function pdfText(value: string): string {
-  return value.replace(/[^\x20-\x7E\xA0-\xFF–—‘’“”•…€™]/g, '?');
+  return value.replace(/[^\x20-\x7E\xA0-\xFF–—‘’“”•…€™ŒœŠšŽžŸƒ]/g, '?');
 }
 
 const money = (m: { cents: number; currency: 'CAD' }) => formatMoney(m);
@@ -138,7 +140,8 @@ function parties(doc: Doc, order: OrderDto): void {
     const x = MARGIN + i * width;
     doc.fillColor(NAVY).font('Helvetica-Bold').fontSize(9).text(title, x, top, { width: width - 12 });
     doc.fillColor(INK).font('Helvetica').fontSize(9);
-    for (const line of lines) doc.text(fit(doc, line, width - 12), x, doc.y, { width: width - 12 });
+    // Addresses wrap rather than being shortened: every character matters for delivery.
+    for (const line of lines) doc.text(line, x, doc.y, { width: width - 12 });
     bottom = Math.max(bottom, doc.y);
   });
   doc.y = bottom + 18;
@@ -181,7 +184,8 @@ function lines(doc: Doc, order: OrderDto): void {
     doc.font('Helvetica').fontSize(8.5).fillColor(INK);
     cells.forEach((cell, c) => {
       const col = COLUMNS[c]!;
-      doc.text(fit(doc, cell, col.width - 8), x + 4, y + 5, {
+      const shown = c >= FIRST_NUMERIC_COLUMN ? cell : fit(doc, cell, col.width - 8);
+      doc.text(shown, x + 4, y + 5, {
         width: col.width - 8,
         align: col.align ?? 'left',
         lineBreak: false,
