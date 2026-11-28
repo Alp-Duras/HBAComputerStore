@@ -1,5 +1,6 @@
 # BHA Computer Parts
 
+
 A full-stack online store for PC components, aimed at Canadian shoppers: CPUs, coolers, motherboards, memory, storage, video cards, power supplies and cases. Built as a team project for the EECS e-store specification.
 
 ## Team
@@ -7,8 +8,8 @@ A full-stack online store for PC components, aimed at Canadian shoppers: CPUs, c
 | Member | Responsibilities |
 |---|---|
 | Alp | All database work (sourcing the dataset, building the catalog database, application database and migrations), Docker packaging, product backend |
-| Benson | The rest of the backend |
-| Harit | All of the frontend |
+| Benson | Focused on the backend |
+| Harit | Focused on the frontend |
 
 ## Where the data comes from
 
