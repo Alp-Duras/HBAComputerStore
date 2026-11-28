@@ -33,5 +33,6 @@ export function SignInPage() {
         New to BHA Computer Parts? <Link to={registerLink}>Create an account</Link>
       </p>
     </div>
+    
   );
 }

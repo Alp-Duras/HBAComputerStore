@@ -8,6 +8,7 @@ export function RouteError() {
     <div className={styles.page}>
       <h1 className={styles.title}>Something went wrong on this page</h1>
       <Banner
+      
         tone="danger"
         role="alert"
         title="The page could not be shown."
@@ -18,3 +19,4 @@ export function RouteError() {
     </div>
   );
 }
+

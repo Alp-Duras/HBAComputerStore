@@ -7,6 +7,7 @@ export interface RangeValue {
   max?: number;
 }
 
+
 export interface RangeFacetProps {
   name: string;
   unit: string | null;

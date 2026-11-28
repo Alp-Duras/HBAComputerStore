@@ -8,7 +8,9 @@ export interface DisclosureProps {
   /** Short text after the title (selected count). */
   badge?: string;
   children: ReactNode;
+  
 }
+
 
 /** A filter-rail group: a button with `aria-expanded` that shows or hides its panel. */
 export function Disclosure({ title, defaultOpen = false, badge, children }: DisclosureProps) {
