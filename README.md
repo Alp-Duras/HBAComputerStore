@@ -189,6 +189,21 @@ Run these from the project root.
 | `npm run preview -w frontend` | | Serve the built frontend and proxy `/api` to port 4000 |
 
 The `--` before a flag passes it through npm to the script, for example `npm run db:setup -- --reset`.
+# BHA Computer Parts: extra features added after the main release
+
+These features were added after the initial realease, as innovoational extra features
+
+| # | Feature | Area | What it does |
+|---|---|---|---|
+| 1 | Grid view by default | Customer | Product listings open in grid view; a saved list/grid choice still wins |
+| 2 | In stock / Out of stock filters | Customer | Stock filter with live counts at the top of the filter panel |
+| 3 | Side-by-side comparison | Customer | Compare 2–4 parts of one category; tray, "differences only", best-value marks |
+| 4 | Reviews and star ratings | Customer + Admin | One review per product per user, "Verified purchase" label, admin can hide reviews |
+| 5 | Sales report PDF | Admin | Download sales by month/year, filtered by category and brand |
+| 6 | Cancel a paid order (refund) | Admin | Cancel with a reason; stock returned, simulated refund recorded, audit log; customer sees "Cancelled" |
+| 7 | Edit an order's addresses | Admin | Edit shipping/billing of a paid order; province locked, amounts never recomputed |
+| 8 | "Most popular" default sort | Customer | Category listings sort by popularity by default; searches keep Best match |
+| 9 | Order invoice PDF | Customer + Admin | "Download invoice (PDF)" on customer and admin order pages |
 
 ## Database structure
 
