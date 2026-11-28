@@ -168,3 +168,8 @@ export const useUpdateProduct = (productId: number) =>
 export function salesReportUrl(search: string): string {
   return `/api/admin/reports/sales.pdf?${search}`;
 }
+
+/** Any order's invoice PDF, downloaded natively like the sales report. */
+export function adminInvoiceUrl(orderNumber: string): string {
+  return `/api/admin/orders/${encodeURIComponent(orderNumber)}/invoice.pdf`;
+}
