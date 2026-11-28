@@ -55,6 +55,14 @@ export function useOrders(page: number) {
   });
 }
 
+/**
+ * The customer's invoice PDF for one of their orders. The browser downloads it natively from a
+ * link: the response is an attachment, not JSON, so it does not go through `apiRequest`.
+ */
+export function invoiceUrl(orderNumber: string): string {
+  return `/api/account/orders/${encodeURIComponent(orderNumber)}/invoice.pdf`;
+}
+
 export function useOrder(orderNumber: string) {
   return useQuery<OrderDto>({
     queryKey: queryKeys.order(orderNumber),

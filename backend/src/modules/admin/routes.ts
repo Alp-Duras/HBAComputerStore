@@ -40,6 +40,11 @@ export function adminRouter(c: AdminController, logger: Logger, limit: RequestHa
 
   router.get('/orders', validate({ query: adminOrdersQuerySchema }), c.listOrders);
   router.get('/orders/:orderNumber', validate({ params: orderNumberParamsSchema }), c.getOrder);
+  router.get(
+    '/orders/:orderNumber/invoice.pdf',
+    validate({ params: orderNumberParamsSchema }),
+    c.orderInvoice,
+  );
   router.patch(
     '/orders/:orderNumber/address',
     validate({ params: orderNumberParamsSchema, body: updateOrderAddressSchema }),

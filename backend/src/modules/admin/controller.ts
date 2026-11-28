@@ -24,6 +24,7 @@ import type { AdminProductService } from './admin-product-service';
 import type { AdminOrderService } from './admin-order-service';
 import type { AdminSalesService } from './admin-sales-service';
 import type { ReviewService } from '../reviews/review-service';
+import { renderInvoicePdf, sendInvoice } from '../ordering/invoice-pdf';
 import { renderSalesReportPdf } from './sales-report-pdf';
 import type { SalesReportService } from './sales-report-service';
 
@@ -155,6 +156,13 @@ export class AdminController {
   productReviews = (_req: Request, res: Response) => {
     const { productId } = inputOf<{ productId: number }>(res, 'params');
     send(res, { data: this.reviews.listForAdmin(productId) });
+  };
+
+  /** Any order's invoice PDF; the router already requires the admin role. */
+  orderInvoice = async (_req: Request, res: Response) => {
+    const { orderNumber } = inputOf<{ orderNumber: string }>(res, 'params');
+    const order = this.sales.getOrder(orderNumber);
+    sendInvoice(res, order.orderNumber, await renderInvoicePdf(order));
   };
 
   salesReport = async (req: Request, res: Response) => {

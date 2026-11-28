@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ApiError } from '../../api/apiClient';
-import { useAdminOrder } from '../../api/admin';
+import { adminInvoiceUrl, useAdminOrder } from '../../api/admin';
 import { Banner } from '../../components/Banner';
-import { Button } from '../../components/Button';
+import { Button, buttonClassName } from '../../components/Button';
 import { Skeleton } from '../../components/Skeleton';
 import { formatAdminDate } from '../../features/admin/admin-utils';
 import { CancelOrder } from '../../features/admin/CancelOrder';
@@ -70,6 +70,16 @@ export function AdminOrderPage() {
                 </>
               )}
             </dl>
+            <div className={styles.actions}>
+              {/* A native download: the API answers with the PDF as an attachment. */}
+              <a
+                href={adminInvoiceUrl(order.data.orderNumber)}
+                download
+                className={buttonClassName('secondary', 'sm')}
+              >
+                Download invoice (PDF)
+              </a>
+            </div>
             {order.data.status === 'paid' && (
               <CancelOrder
                 order={order.data}

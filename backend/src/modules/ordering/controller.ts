@@ -3,6 +3,7 @@ import type { CheckoutRequest, QuoteRequest } from '@bha/shared';
 import { getUser } from '../../middleware/session';
 import { inputOf } from '../../middleware/validate';
 import type { CheckoutFacade } from './checkout-facade';
+import { renderInvoicePdf, sendInvoice } from './invoice-pdf';
 import type { OrderService } from './order-service';
 import type { QuoteService } from './quote-service';
 
@@ -39,5 +40,12 @@ export class OrderingController {
     res
       .set('Cache-Control', 'no-store')
       .json({ data: this.orders.getForUser(getUser(req).id, orderNumber) });
+  };
+
+  /** The customer's own order as a PDF invoice; someone else's order is a 404. */
+  invoice = async (req: Request, res: Response) => {
+    const { orderNumber } = inputOf<{ orderNumber: string }>(res, 'params');
+    const order = this.orders.getForUser(getUser(req).id, orderNumber);
+    sendInvoice(res, order.orderNumber, await renderInvoicePdf(order));
   };
 }

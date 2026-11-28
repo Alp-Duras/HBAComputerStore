@@ -35,5 +35,11 @@ export function orderingRouter(
     validate({ params: orderNumberParamsSchema }),
     controller.getOrder,
   );
+  router.get(
+    '/account/orders/:orderNumber/invoice.pdf',
+    requireAuth,
+    validate({ params: orderNumberParamsSchema }),
+    controller.invoice,
+  );
   return router;
 }

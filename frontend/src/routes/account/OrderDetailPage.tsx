@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router';
 import { ApiError } from '../../api/apiClient';
-import { useOrder } from '../../api/checkout';
+import { invoiceUrl, useOrder } from '../../api/checkout';
 import { Banner } from '../../components/Banner';
-import { Button } from '../../components/Button';
+import { Button, buttonClassName } from '../../components/Button';
 import { Skeleton } from '../../components/Skeleton';
 import { formatOrderDate, OrderDetails } from '../../features/orders/OrderDetails';
 import { usePageTitle } from '../../lib/use-page-title';
@@ -41,6 +41,16 @@ export function OrderDetailPage() {
           <p className={styles.muted}>
             Placed {formatOrderDate(order.data.placedAt)}. Status:{' '}
             {STATUS_LABELS[order.data.status]}.
+          </p>
+          <p>
+            {/* A native download: the API answers with the PDF as an attachment. */}
+            <a
+              href={invoiceUrl(order.data.orderNumber)}
+              download
+              className={buttonClassName('secondary', 'sm')}
+            >
+              Download invoice (PDF)
+            </a>
           </p>
           <OrderDetails order={order.data} />
         </>
