@@ -21,7 +21,15 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "concurrently": "^10.0.6",
     "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "node-gyp": "^13.1.0",
+    "present": "^1.0.0",
+    "rebuild": "^0.1.2",
+    "scripts": "^0.1.0"
   }
 }
