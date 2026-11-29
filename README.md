@@ -288,3 +288,5 @@ It is safe to rerun (a second run reports `already_seeded`), keeps existing data
 - Payments are **simulated**. Card number, expiry and CVV are checked in the browser only and never sent to the backend; only brand, last 4, expiry and holder name are stored. Expired cards and the test card `4000 0000 0000 0002` are declined, and every 3rd payment is declined (`PAYMENT_DENY_EVERY_N`, `0` turns it off) with "Credit Card Authorization Failed." Use test numbers such as `4242 4242 4242 4242`; never enter a real card.
 - All prices are in CAD: the fixed snapshot of the dataset's EUR prices, or a price set by an admin.
 - Taxes (GST/HST/PST/QST by province) and shipping ($4.99 regular or $9.99 express under $100, free from $100) are computed by the backend.
+- As well as all the products here are real, however prices can a bit from real world suppliers. We make sure they are suited in their best form to mirror real world pricing of products.
+HBAComputerPartsWeb © Copyright
