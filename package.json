@@ -29,6 +29,7 @@
   "dependencies": {
     "node-gyp": "^13.1.0",
     "present": "^1.0.0",
+    "react-cookie-manager": "^5.4.1",
     "rebuild": "^0.1.2",
     "scripts": "^0.1.0"
   }

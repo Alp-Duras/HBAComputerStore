@@ -9,7 +9,7 @@ import { CartLink } from '../cart/CartLink';
 import { CompareTray } from '../compare/CompareTray';
 import { HeaderSearch } from './HeaderSearch';
 import styles from './AppShell.module.css';
-
+import {CookieManager} from 'react-cookie-manager';
 /** Moves focus to the page's <h1> when the path changes (frontend/AGENTS.md). */
 function useRouteFocus() {
   const { pathname } = useLocation();
