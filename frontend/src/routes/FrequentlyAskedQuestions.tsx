@@ -60,6 +60,17 @@ export function FrequentlyAskedQuestions(): React.JSX.Element {
               order, and the item will no longer appear as available.
             </p>
           </div>
+          <h3 className="font-semibold text-gray-900 mb-1">
+              Q: What is our shipping costs and tax prices for our store?
+            </h3>
+            <p className="text-gray-600 leading-relaxed">
+              <span className="font-medium text-gray-800">A:</span> 
+              Our tax costs GST/HST apply respectively to the province the item is shipped to. Different for each. 
+              For our shipping costs anything under $100.
+              Regular shipping fee - $4.99
+              Express shaipping fee - same-day or items in 2 days - $9.99
+              Anything above $100 is free shipping. Most of our products are siubject to free shipping, as we are a computer parts shop and most products, PC's, graphics cards, GPUs, CPUs and hardware goes above $100.
+            </p>
 
           <div>
             <h3 className="font-semibold text-gray-900 mb-1">
@@ -80,6 +91,13 @@ export function FrequentlyAskedQuestions(): React.JSX.Element {
                 As we do use a 3rd party API to fetch. 
             </p>
           </div>
+           {/* Information in prices */}
+           <h3 className = "font-semibold text-gray-900 mb-1">
+                Q: What prices do we set our prices for our products in our project and why?
+            </h3>
+            <p className = "text-gray-600 leading-relaxed"></p>
+            <span className = "font-medium text-gray-800">A: </span> Our prices are set in CAD. They are
+            converted from EUR-euros to cad. Our pricing conversion covnerts prices from EUR to CAD.
         </section>
       </div>
     </div>
