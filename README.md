@@ -205,7 +205,8 @@ These features were added after the initial realease, as innovoational extra fea
 | 7 | Edit an order's addresses | Admin | Edit shipping/billing of a paid order; province locked, amounts never recomputed |
 | 8 | "Most popular" default sort | Customer | Category listings sort by popularity by default; searches keep Best match |
 | 9 | Order invoice PDF | Customer + Admin | "Download invoice (PDF)" on customer and admin order pages |
-
+|10 | Accept or Decline Cookies Feature | Frontend in React; displays once, then disappears
+|11 | Frequently Asked Questions | FAQ Feature
 ## Database structure
 
 The store uses two SQLite files, kept separate so the catalog stays exactly as imported.
