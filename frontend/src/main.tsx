@@ -11,6 +11,7 @@ import { ApiError } from './api/apiClient';
 import { queryKeys } from './api/queryKeys';
 import { markSessionExpired } from './lib/safe-next';
 import { router } from './router';
+import {CookieManager} from 'react-cookie-manager';
 
 /**
  * A 401 from a protected endpoint means the session ended (expired, signed out elsewhere, or the
@@ -40,8 +41,10 @@ const queryClient: QueryClient = new QueryClient({
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <CookieManager>
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
     </QueryClientProvider>
+    </CookieManager>
   </StrictMode>,
 );

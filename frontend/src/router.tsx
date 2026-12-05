@@ -17,7 +17,7 @@ import { AddressesPage } from './routes/account/AddressesPage';
 import { PaymentMethodsPage } from './routes/account/PaymentMethodsPage';
 import { OrdersPage } from './routes/account/OrdersPage';
 import { OrderDetailPage } from './routes/account/OrderDetailPage';
-
+import {FrequentlyAskedQuestions} from './routes/FrequentlyAskedQuestions';
 export const router = createBrowserRouter([
   {
     element: <AppShell />,
@@ -47,6 +47,7 @@ export const router = createBrowserRouter([
       },
       { path: 'sign-in', element: <SignInPage /> },
       { path: 'register', element: <RegisterPage /> },
+      {path: 'frequently-asked-questions', element: <FrequentlyAskedQuestions />},
       {
         path: 'account',
         element: <AccountLayout />,

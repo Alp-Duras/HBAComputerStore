@@ -12,6 +12,7 @@ export function AppliedFilters({
   chips,
   onClearAll,
 }: {
+  
   chips: AppliedChip[];
   onClearAll: () => void;
 }) {

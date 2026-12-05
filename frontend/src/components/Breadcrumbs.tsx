@@ -9,6 +9,7 @@ export interface Crumb {
 /** `Home / Memory / Corsair Vengeance RGB 32 GB`. The last crumb is the current page. */
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
+    
     <nav aria-label="Breadcrumb" className={styles.nav}>
       <ol className={styles.list}>
         {items.map((item, i) => {

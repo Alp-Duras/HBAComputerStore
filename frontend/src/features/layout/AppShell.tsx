@@ -9,7 +9,7 @@ import { CartLink } from '../cart/CartLink';
 import { CompareTray } from '../compare/CompareTray';
 import { HeaderSearch } from './HeaderSearch';
 import styles from './AppShell.module.css';
-
+import {CookieManager} from 'react-cookie-manager';
 /** Moves focus to the page's <h1> when the path changes (frontend/AGENTS.md). */
 function useRouteFocus() {
   const { pathname } = useLocation();
@@ -156,6 +156,7 @@ export function AppShell() {
                   <Link to="/brands">Brands</Link>
                 </li>
               </ul>
+              
             </section>
             <section aria-labelledby="footer-account">
               <h2 id="footer-account" className={styles.footerTitle}>
@@ -170,6 +171,9 @@ export function AppShell() {
                 </li>
                 <li>
                   <Link to="/account/orders">Order history</Link>
+                </li>
+                <li>
+                  <Link to = "/frequently-asked-questions"> Frequently Asked Questions</Link>
                 </li>
               </ul>
             </section>
