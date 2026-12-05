@@ -37,7 +37,7 @@ ENV NODE_ENV=development \
 # DEMO-ONLY accounts, the same values as backend/.env.example. They are public in this image;
 # never reuse them for anything real. Override them before the first start to choose your own.
 ENV ADMIN_USERNAME=store.admin \
-    ADMIN_EMAIL=admin@hba.com \
+    ADMIN_EMAIL=admin@bha.com \
     ADMIN_PASSWORD=123456789admin! \
     DEMO_PASSWORD=CourseDemoOnly-2026!
 
