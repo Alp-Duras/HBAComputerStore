@@ -7,7 +7,7 @@ A full-stack online store for PC components, aimed at Canadian shoppers: CPUs, c
 
 | Member | Responsibilities |
 |---|---|
-| Alp | All database work (sourcing the dataset, building the catalog database, application database , Docker packaging, product backend |
+| Alp | All database work (sourcing the dataset, building the catalog database, application database , Docker packaging)|
 | Benson | Focused on the backend |
 | Harit | Focused on the frontend |
 
