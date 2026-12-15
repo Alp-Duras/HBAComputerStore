@@ -11,7 +11,40 @@ A full-stack online store for PC components, aimed at Canadian shoppers: CPUs, c
 | Benson | Focused on the backend |
 | Harit | Focused on the frontend |
 
+## For the Grader (TA/Prof)
 
+- **Repository:** https://github.com/Alp-Duras/HBAComputerStore
+- **Demonstration:** completed on Friday, December 11.
+
+**1. Download the source code**, either way:
+
+- With Git:
+
+  ```bash
+  git clone https://github.com/Alp-Duras/HBAComputerStore.git
+  cd HBAComputerStore
+  ```
+
+- Or as a ZIP: on the repository page, click **Code → Download ZIP**, then unzip it and open the `HBAComputerStore` folder.
+
+**2. Start the store with one command.** With Docker Desktop running, open a terminal in the project root folder (the folder that contains `docker-compose.yml`) and run:
+
+```bash
+docker compose up --build
+```
+
+When the server has started, open http://localhost:4000. The first build takes a few minutes; the database, the administrator account and the demo data are all created automatically.
+
+**3. Sign in** with the default accounts:
+
+| Account | Username | Password |
+|---|---|---|
+| Administrator | `store.admin` | `123456789admin!` |
+| Demo customers | `demo.customer001` … `demo.customer200` | `CourseDemoOnly-2026!` |
+
+The administrator opens **Store admin** from the account menu (or goes to `/admin`).
+
+If you run into any issues, see [How to run](#how-to-run) below for the detailed Docker and npm instructions, the login details and the commands to stop or reset the store.
 
 ## Technologies
 
@@ -284,6 +317,7 @@ The product catalog comes from a public PC-parts dataset on Hugging Face. It was
 | CPU | 1,437 |
 
 The app opens this file **read-only** and never changes it. Product images load from the internet.
+
 ## Payments, prices and taxes
 
 - Payments are **simulated**. Card number, expiry and CVV are checked in the browser only and never sent to the backend; only brand, last 4, expiry and holder name are stored. Expired cards and the test card `4000 0000 0000 0002` are declined, and every 3rd payment is declined (`PAYMENT_DENY_EVERY_N`, `0` turns it off) with "Credit Card Authorization Failed." Use test numbers such as `4242 4242 4242 4242`; never enter a real card.
