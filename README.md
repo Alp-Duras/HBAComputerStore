@@ -15,6 +15,7 @@ A full-stack online store for PC components, aimed at Canadian shoppers: CPUs, c
 
 - **Repository:** https://github.com/Alp-Duras/HBAComputerStore
 - **Demonstration:** completed on Friday, December 11.
+- **Project Report:** Available in here, the github repo
 
 **1. Download the source code**, either way:
 
