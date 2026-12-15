@@ -11,25 +11,7 @@ A full-stack online store for PC components, aimed at Canadian shoppers: CPUs, c
 | Benson | Focused on the backend |
 | Harit | Focused on the frontend |
 
-## Where the data comes from
 
-The product catalog comes from a public PC-parts dataset on Hugging Face. It was cleaned and converted into a SQLite database, `backend/product-database/pcparts.db`, which ships with the repository:
-
-- 47,878 products across 8 categories, 343 brands and 235,132 spec rows
-- Prices in EUR (source data), with images and source links
-
-| Category | Products |
-|---|---|
-| Memory | 14,085 |
-| Case | 7,028 |
-| Video Card | 6,754 |
-| Storage | 6,647 |
-| Motherboard | 5,193 |
-| Power Supply | 3,659 |
-| CPU Cooler | 3,075 |
-| CPU | 1,437 |
-
-The app opens this file **read-only** and never changes it. Product images load from the internet.
 
 ## Technologies
 
@@ -283,7 +265,25 @@ To set it up without Docker:
 3. Run `npm run seed:demo` (or `npm run seed:demo -- --dry-run` to preview)
 
 It is safe to rerun (a second run reports `already_seeded`), keeps existing data, rolls back everything if it fails, refuses to run with `NODE_ENV=production`, and never changes the catalog or current stock levels. Docker runs it automatically on every start; after the first, it does nothing.
+## Where the data comes from
 
+The product catalog comes from a public PC-parts dataset on Hugging Face. It was cleaned and converted into a SQLite database, `backend/product-database/pcparts.db`, which ships with the repository:
+
+- 47,878 products across 8 categories, 343 brands and 235,132 spec rows
+- Prices in EUR (source data), with images and source links
+
+| Category | Products |
+|---|---|
+| Memory | 14,085 |
+| Case | 7,028 |
+| Video Card | 6,754 |
+| Storage | 6,647 |
+| Motherboard | 5,193 |
+| Power Supply | 3,659 |
+| CPU Cooler | 3,075 |
+| CPU | 1,437 |
+
+The app opens this file **read-only** and never changes it. Product images load from the internet.
 ## Payments, prices and taxes
 
 - Payments are **simulated**. Card number, expiry and CVV are checked in the browser only and never sent to the backend; only brand, last 4, expiry and holder name are stored. Expired cards and the test card `4000 0000 0000 0002` are declined, and every 3rd payment is declined (`PAYMENT_DENY_EVERY_N`, `0` turns it off) with "Credit Card Authorization Failed." Use test numbers such as `4242 4242 4242 4242`; never enter a real card.
